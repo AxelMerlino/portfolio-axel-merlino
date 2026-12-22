@@ -29,7 +29,7 @@ export const profile = {
   statement:
     'Trabajo en la parte del software que casi no se ve: APIs, integraciones, autenticación y datos.',
   about: [
-    'Soy desarrollador de software en América Virtual desde junio de 2025. Mi foco es el backend con C# y .NET, y también desarrollo aplicaciones móviles con React Native.',
+    'Soy desarrollador de software en América Virtual desde julio de 2025. Mi foco es el backend con C# y .NET, y también desarrollo aplicaciones móviles con React Native.',
     'Mientras trabajo, curso 5.º año de Ingeniería en Sistemas Informáticos en la UAI. Antes hice la secundaria técnica en Diseño y Producción Gráfica, así que llegué al backend después de pasar por el diseño.',
     'Quiero seguir creciendo como desarrollador. Por eso sumé cursos de Red Hat sobre Linux y OpenShift, para conocer también la plataforma donde corren las aplicaciones.',
   ],
@@ -56,7 +56,7 @@ export const jobs: Job[] = [
     id: 'america-virtual',
     company: 'América Virtual',
     role: 'Desarrollador de software',
-    period: 'Junio de 2025 – hoy',
+    period: 'Julio de 2025 – hoy',
     summary:
       'Desarrollo y mantenimiento de aplicaciones empresariales: el backend, las APIs que las conectan y los datos que usan.',
     responsibilities: [
