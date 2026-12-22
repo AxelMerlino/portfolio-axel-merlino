@@ -23,8 +23,7 @@ export const profile = {
   title: 'Software Developer | .NET & Backend',
   location: 'Buenos Aires, Argentina',
   email: 'AxelMerlino@gmail.com',
-  /** Avatar público de GitHub: si cambia la foto allá, cambia también acá. */
-  photo: 'https://avatars.githubusercontent.com/u/124316222?v=4',
+  photo: '/axel-merlino.webp',
   summary:
     'Desarrollo y mantengo aplicaciones, APIs REST e integraciones con C# y .NET. Trabajo en América Virtual y curso 5.º año de Ingeniería en Sistemas Informáticos en la UAI.',
   statement:
@@ -193,7 +192,7 @@ export const practiceProjects: Project[] = [
       src: '/projects/la-aceituna-negra',
       alt: 'Portada del sitio de La Aceituna Negra, con una pizza de fondo',
       widths: [512, 1024],
-      height: 516,
+      height: 512,
     },
     repoUrl: `https://github.com/${githubUser}/La-Aceituna-Negra`,
     demoUrl: 'https://la-aceituna-negra.vercel.app/',
@@ -207,7 +206,7 @@ export const practiceProjects: Project[] = [
       src: '/projects/click-and-go',
       alt: 'Portada del sitio de Click & Go, con una mujer que lleva una mochila',
       widths: [512, 1024],
-      height: 515,
+      height: 512,
     },
     repoUrl: `https://github.com/${githubUser}/click-go-web-launch`,
     demoUrl: 'https://click-go-web-launch.vercel.app/',
@@ -250,6 +249,10 @@ export const redHatCourses: Course[] = [
     date: 'Septiembre de 2026',
     credentialUrl: 'https://www.credly.com/badges/b112a745-e58e-498e-90da-faa3a4023cc0/public_url',
   },
-  // Para enlazar la credencial de DO280, agregá `credentialUrl` y `date`.
-  { code: 'DO280', name: 'Red Hat OpenShift Administration II' },
+  {
+    code: 'DO280',
+    name: 'Red Hat OpenShift Administration II',
+    date: 'Noviembre de 2026',
+    credentialUrl: 'https://www.credly.com/badges/17697808-4a9f-4310-8064-914e56a92b29/public_url',
+  },
 ]

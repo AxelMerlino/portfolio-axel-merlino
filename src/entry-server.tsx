@@ -26,7 +26,7 @@ export function renderHead() {
     name: profile.fullName,
     jobTitle: 'Software Developer',
     url: site.url,
-    image: profile.photo,
+    image: `${site.url}${profile.photo}`,
     worksFor: { '@type': 'Organization', name: 'América Virtual' },
     sameAs: [links.linkedin, links.github],
     knowsAbout: ['C#', '.NET', 'ASP.NET Core', 'APIs REST', 'SQL Server', 'PostgreSQL', 'React Native'],

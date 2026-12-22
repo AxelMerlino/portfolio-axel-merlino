@@ -39,9 +39,9 @@ src/index.css            Colores, tipografía y estilos propios
 
 **Actualizar el CV.** Reemplazá `public/cv/Axel-Maximiliano-Merlino-CV.pdf` con el mismo nombre. El archivo es público: revisá qué datos personales incluye.
 
-**Cambiar la foto.** Se carga desde el avatar de GitHub, así que alcanza con cambiarla ahí.
+**Cambiar la foto.** Reemplazá `public/axel-merlino.webp` por otra imagen cuadrada.
 
-**Agregar la credencial de DO280.** En `redHatCourses`, sumá `credentialUrl` y `date`. El enlace aparece solo.
+**Agregar un curso.** Sumalo a `redHatCourses`. Usá el enlace público de Credly (`/badges/…/public_url`): los que empiezan con `/go/` piden iniciar sesión.
 
 **Agregar un proyecto.** Sumalo a `featuredProjects` o `practiceProjects` y guardá la captura en WebP en dos anchos: `public/projects/nombre-720.webp` y `public/projects/nombre-1440.webp`. Si no hay demo, omití `demoUrl`.
 
