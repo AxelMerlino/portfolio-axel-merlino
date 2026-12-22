@@ -1,34 +1,26 @@
-import { Background } from './components/Background'
-import { CursorField } from './components/CursorField'
 import { Footer } from './components/Footer'
-import { Navbar } from './components/Navbar'
-import { Seo } from './components/Seo'
+import { Header } from './components/Header'
 import { SkipLink } from './components/SkipLink'
 import { About } from './sections/About'
-import { Certifications } from './sections/Certifications'
 import { Contact } from './sections/Contact'
 import { Education } from './sections/Education'
 import { Experience } from './sections/Experience'
 import { Hero } from './sections/Hero'
 import { Projects } from './sections/Projects'
-import { Technologies } from './sections/Technologies'
+import { Stack } from './sections/Stack'
 
 export default function App() {
   return (
     <>
-      <Seo />
       <SkipLink />
-      <Background />
-      <CursorField />
-      <Navbar />
-      <main id="contenido">
+      <Header />
+      <main id="contenido" tabIndex={-1}>
         <Hero />
         <About />
         <Experience />
-        <Technologies />
-        <Education />
-        <Certifications />
+        <Stack />
         <Projects />
+        <Education />
         <Contact />
       </main>
       <Footer />

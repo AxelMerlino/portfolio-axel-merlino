@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AM">
-  <defs>
-    <linearGradient id="am" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#818cf8"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#050814"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="url(#am)" stroke-width="1.5"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#e8eef8">AM</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0d5c43"/><path fill="#eef1ef" d="M5.5 42.29 14.21 21.67H20.79L29.5 42.29H23.41L22.05 38.82H12.68L11.33 42.29ZM14.29 34.62H20.45L18.81 30.34Q18.69 30.03 18.51 29.53Q18.33 29.03 18.14 28.46Q17.95 27.88 17.78 27.34Q17.6 26.81 17.48 26.45H17.27Q17.1 27.01 16.85 27.74Q16.6 28.46 16.36 29.16Q16.12 29.85 15.93 30.34ZM30.97 42.29V21.67H39.49L42.41 30.76Q42.59 31.27 42.83 32.11Q43.07 32.94 43.31 33.82Q43.56 34.71 43.74 35.41H43.97Q44.11 34.82 44.33 34.01Q44.56 33.2 44.8 32.33Q45.04 31.46 45.26 30.76L48.18 21.67H56.47V42.29H50.89V32.75Q50.89 31.73 50.91 30.63Q50.93 29.52 50.96 28.58Q50.99 27.63 50.99 27.12H50.75Q50.63 27.62 50.41 28.45Q50.18 29.27 49.94 30.12Q49.71 30.98 49.5 31.6L45.97 42.29H41.13L37.59 31.61Q37.37 30.93 37.13 30.1Q36.89 29.28 36.69 28.48Q36.49 27.68 36.34 27.13H36.1Q36.13 27.77 36.16 28.72Q36.18 29.68 36.2 30.73Q36.22 31.79 36.22 32.75V42.29Z"/></svg>

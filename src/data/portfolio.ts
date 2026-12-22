@@ -1,292 +1,255 @@
-import type {
-  Certification,
-  EducationItem,
-  Experience,
-  Language,
-  NavItem,
-  PendingConfig,
-  Project,
-  SocialLink,
-  TechnologyGroupData,
-} from '../types'
+import type { Course, EducationItem, Job, NavItem, Project, StackLayer } from '../types'
 
-export const pendingConfig: PendingConfig = {
-  githubUsername: 'AxelMerlino',
-  siteUrl: 'https://portfolio-axel-merlino.vercel.app',
-  cvPath: '/cv/Axel-Maximiliano-Merlino-CV.pdf',
-  showCvDownload: true,
-  availability: 'Abierto a oportunidades como Desarrollador .NET o Backend Developer.',
+const githubUser = 'AxelMerlino'
+
+export const site = {
+  url: 'https://portfolio-axel-merlino.vercel.app',
+  title: 'Axel Merlino | Software Developer .NET & Backend',
+  description:
+    'Portfolio de Axel Maximiliano Merlino, desarrollador de software en América Virtual. Backend con C# y .NET, APIs REST, integraciones y bases de datos.',
+  repoUrl: `https://github.com/${githubUser}/portfolio-axel-merlino`,
+}
+
+export const cv = {
+  path: '/cv/Axel-Maximiliano-Merlino-CV.pdf',
+  fileName: 'Axel-Maximiliano-Merlino-CV.pdf',
 }
 
 export const profile = {
+  firstNames: ['Axel', 'Maximiliano'],
+  lastName: 'Merlino',
   fullName: 'Axel Maximiliano Merlino',
   shortName: 'Axel Merlino',
-  initials: 'AM',
-  title: 'Desarrollador .NET / Backend Developer',
-  location: 'Avellaneda, Buenos Aires, Argentina',
+  title: 'Software Developer | .NET & Backend',
+  location: 'Buenos Aires, Argentina',
   email: 'AxelMerlino@gmail.com',
-  phone: '+54 9 11 3085-6312',
-  phoneHref: 'tel:+5491130856312',
-  heroSummary:
-    'Desarrollador .NET con experiencia en desarrollo y mantenimiento de backend, APIs y bases de datos PostgreSQL. Trabajo en integraciones de servicios para gestión de seguros y en aplicaciones móviles con React Native y Expo. Curso el 5.º año de Ingeniería en Sistemas Informáticos en la Universidad Abierta Interamericana.',
+  /** Avatar público de GitHub: si cambia la foto allá, cambia también acá. */
+  photo: 'https://avatars.githubusercontent.com/u/124316222?v=4',
+  summary:
+    'Desarrollo y mantengo aplicaciones, APIs REST e integraciones con C# y .NET. Trabajo en América Virtual y curso 5.º año de Ingeniería en Sistemas Informáticos en la UAI.',
+  statement:
+    'Trabajo en la parte del software que casi no se ve: APIs, integraciones, autenticación y datos.',
   about: [
-    'Desarrollo y mantengo backend, APIs y bases de datos PostgreSQL. Trabajo con integraciones de servicios para gestión de seguros y con aplicaciones móviles en React Native y Expo.',
-    'En America Virtual S.A. mantengo el backend y las APIs de OurClub, desarrollo la integración de Gestión Seguros entre Equis y Pax, y automatizo pruebas del módulo CCOO de GDEBA.',
-    'En proyectos personales uso React, TypeScript y Vite.',
+    'Soy desarrollador de software en América Virtual desde junio de 2025. Mi foco es el backend con C# y .NET, y también desarrollo aplicaciones móviles con React Native.',
+    'Mientras trabajo, curso 5.º año de Ingeniería en Sistemas Informáticos en la UAI. Antes hice la secundaria técnica en Diseño y Producción Gráfica, así que llegué al backend después de pasar por el diseño.',
+    'Quiero seguir creciendo como desarrollador. Por eso sumé cursos de Red Hat sobre Linux y OpenShift, para conocer también la plataforma donde corren las aplicaciones.',
   ],
-  seoTitle: 'Axel Merlino | Desarrollador .NET',
-  seoDescription:
-    'Portfolio de Axel Maximiliano Merlino, desarrollador .NET. Backend, APIs, PostgreSQL, NestJS y aplicaciones móviles con React Native.',
+  availability: 'Estoy abierto a oportunidades como desarrollador .NET, backend o full stack.',
 }
 
-export const githubUrl = `https://github.com/${pendingConfig.githubUsername}`
-export const linkedinUrl = 'https://www.linkedin.com/in/axeel/'
-export const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent('Consulta profesional — Axel Merlino')}`
+export const links = {
+  github: `https://github.com/${githubUser}`,
+  linkedin: 'https://www.linkedin.com/in/axeel/',
+  email: `mailto:${profile.email}?subject=${encodeURIComponent('Consulta profesional')}`,
+}
 
 export const navigation: NavItem[] = [
-  { id: 'inicio', label: 'Inicio', href: '#inicio' },
-  { id: 'sobre-mi', label: 'Sobre mí', href: '#sobre-mi' },
-  { id: 'experiencia', label: 'Experiencia', href: '#experiencia' },
-  { id: 'tecnologias', label: 'Tecnologías', href: '#tecnologias' },
-  { id: 'educacion', label: 'Educación', href: '#educacion' },
-  { id: 'cursos', label: 'Cursos', href: '#cursos' },
-  { id: 'proyectos', label: 'Proyectos', href: '#proyectos' },
-  { id: 'contacto', label: 'Contacto', href: '#contacto' },
+  { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'experiencia', label: 'Experiencia' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'formacion', label: 'Formación' },
+  { id: 'contacto', label: 'Contacto' },
 ]
 
-export const socialLinks: SocialLink[] = [
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    href: linkedinUrl,
-    icon: 'linkedin',
-  },
-  {
-    id: 'github',
-    label: 'GitHub',
-    href: githubUrl,
-    icon: 'github',
-  },
-  {
-    id: 'email',
-    label: 'Correo electrónico',
-    href: mailtoUrl,
-    icon: 'email',
-  },
-]
-
-export const experiences: Experience[] = [
+export const jobs: Job[] = [
   {
     id: 'america-virtual',
-    company: 'America Virtual S.A.',
-    role: 'Desarrollador',
-    period: 'Julio de 2025 — Actualidad',
-    current: true,
-    summary: 'IT y Proyectos.',
-    highlights: [
-      'Desarrollo y mantengo el backend y las APIs de OurClub con C#, .NET y PostgreSQL, con correcciones e integraciones entre componentes.',
-      'Desarrollo la integración de APIs de Gestión Seguros entre Equis y Pax con NestJS, Prisma y PostgreSQL, para autenticación, manejo de tokens y la vinculación de tomadores con usuarios y contratos.',
-      'Desarrollo aplicaciones de OurClub para iOS y Android con React Native y Expo.',
-      'Realizo pruebas funcionales del módulo CCOO de GDEBA y automatizo esas pruebas con C#, .NET y Playwright.',
+    company: 'América Virtual',
+    role: 'Desarrollador de software',
+    period: 'Junio de 2025 – hoy',
+    summary:
+      'Desarrollo y mantenimiento de aplicaciones empresariales: el backend, las APIs que las conectan y los datos que usan.',
+    responsibilities: [
+      {
+        id: 'backend',
+        title: 'Backend y APIs',
+        description:
+          'Desarrollo y mantengo servicios y APIs REST, con correcciones e integraciones entre componentes.',
+        technologies: ['C#', '.NET', 'ASP.NET Core', 'PostgreSQL'],
+      },
+      {
+        id: 'integraciones',
+        title: 'Integraciones',
+        description: 'Conecto sistemas del rubro seguros a través de APIs, para vincular sus usuarios y contratos.',
+        technologies: ['NestJS', 'Prisma'],
+      },
+      {
+        id: 'autenticacion',
+        title: 'Autenticación',
+        description: 'Trabajo en el acceso a esos servicios y en el manejo de tokens entre sistemas.',
+        technologies: ['OAuth 2.0', 'JWT', 'SSO'],
+      },
+      {
+        id: 'datos',
+        title: 'Bases de datos',
+        description: 'Consultas, persistencia y acceso a datos desde la aplicación.',
+        technologies: ['Entity Framework', 'Dapper'],
+      },
+      {
+        id: 'mobile',
+        title: 'Mobile',
+        description: 'Desarrollo aplicaciones para iOS y Android.',
+        technologies: ['React Native', 'Expo'],
+      },
+      {
+        id: 'pruebas',
+        title: 'Pruebas',
+        description: 'Hago pruebas funcionales y las automatizo.',
+        technologies: ['Playwright', '.NET'],
+      },
     ],
   },
   {
     id: 'giver-solutions',
     company: 'Giver Solutions',
     role: 'Outbound Specialist',
-    period: 'Julio de 2023 — Diciembre de 2023',
-    highlights: [
-      'Organicé y depuré bases de prospectos en Excel, de entre 200 y 500 registros.',
-      'Busqué y califiqué prospectos con LinkedIn Sales Navigator y otras plataformas.',
-      'Lancé campañas de email marketing e implementé sales engagement con Instantly.',
-    ],
+    period: 'Julio – diciembre de 2023',
+    summary:
+      'Trabajé en el área comercial: depuré bases de prospectos, califiqué contactos y lancé campañas de email.',
   },
 ]
 
-export const technologyGroups: TechnologyGroupData[] = [
+/** De arriba hacia abajo, en el orden en que un request atraviesa el sistema. */
+export const stackLayers: StackLayer[] = [
+  {
+    id: 'frontend',
+    title: 'Frontend y mobile',
+    description: 'La interfaz arma el pedido.',
+    items: ['React', 'React Native', 'Expo', 'TypeScript', 'JavaScript'],
+  },
+  {
+    id: 'seguridad',
+    title: 'Seguridad',
+    description: 'Se valida quién pide y a qué accede.',
+    items: ['OAuth 2.0', 'JWT', 'SSO'],
+  },
   {
     id: 'backend',
     title: 'Backend',
-    description: 'Servicios y APIs que uso en el trabajo.',
-    items: [
-      { name: 'C#' },
-      { name: '.NET Framework 4.8.1' },
-      { name: '.NET 6' },
-      { name: 'ASP.NET MVC' },
-      { name: 'ASP.NET Web API' },
-      { name: 'ASP.NET Core' },
-      { name: 'NestJS' },
-    ],
+    description: 'La API aplica las reglas del negocio. Es mi especialización.',
+    lead: 'C# y .NET',
+    items: ['ASP.NET Core', 'ASP.NET MVC', 'ASP.NET Web API', '.NET Framework', 'APIs REST', 'NestJS'],
   },
   {
-    id: 'mobile',
-    title: 'Móvil',
-    description: 'Aplicaciones de OurClub para iOS y Android.',
-    items: [{ name: 'React Native' }, { name: 'Expo' }],
-  },
-  {
-    id: 'data',
-    title: 'Datos',
-    description: 'Consultas, persistencia y ORM.',
-    items: [
-      { name: 'SQL' },
-      { name: 'PostgreSQL' },
-      { name: 'Entity Framework' },
-      { name: 'Dapper' },
-      { name: 'Prisma' },
-    ],
-  },
-  {
-    id: 'web',
-    title: 'Web',
-    description: 'Sitios y proyectos personales.',
-    items: [
-      { name: 'React' },
-      { name: 'TypeScript' },
-      { name: 'Vite' },
-      { name: 'HTML' },
-      { name: 'CSS' },
-      { name: 'JavaScript' },
-    ],
-  },
-  {
-    id: 'quality',
-    title: 'Pruebas y versiones',
-    description: 'Verificación y control de versiones.',
-    items: [{ name: 'Pruebas funcionales' }, { name: 'Playwright' }, { name: 'Git' }],
+    id: 'datos',
+    title: 'Bases de datos',
+    description: 'Se lee o se guarda la información.',
+    items: ['SQL Server', 'PostgreSQL', 'Entity Framework', 'Dapper', 'Prisma'],
   },
 ]
 
-export const projects: Project[] = [
+export const platformLayer: StackLayer = {
+  id: 'herramientas',
+  title: 'Herramientas y plataforma',
+  description: 'Lo que sostiene todo lo anterior.',
+  items: ['Docker', 'Linux', 'OpenShift', 'Git', 'Playwright'],
+}
+
+export const featuredProjects: Project[] = [
   {
     id: 'calculadora-mercadolibre',
-    title: 'Calculadora de costos de MercadoLibre',
-    description:
-      'Calcula precios de publicación en MercadoLibre a partir del ingreso neto objetivo, costos de envío, comisiones e impuestos.',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    type: 'personal',
-    image: '/projects/calculadora-mercadolibre.png',
-    imageAlt: 'Captura de la calculadora de precios para MercadoLibre',
-    repoUrl: 'https://github.com/AxelMerlino/calculadora-mercadolibre',
+    title: 'Calculadora de precios para MercadoLibre',
+    description: 'Dice a qué precio publicar para recibir el importe neto que buscás.',
+    problem:
+      'Comisión, impuestos, cuotas y envío se descuentan del precio de venta. Sumarlos sobre el costo da un número equivocado.',
+    solution:
+      'Despeja el precio desde el neto deseado y muestra el desglose completo, con y sin cuotas. Para recibir $12.000 con $2.000 de envío y 27 % de cargos, sugiere publicar a $19.999. El cálculo tiene sus propias pruebas.',
+    technologies: ['JavaScript', 'HTML', 'CSS'],
+    image: {
+      src: '/projects/calculadora-mercadolibre',
+      alt: 'Calculadora con un importe neto de $12.000 cargado y los precios sugeridos: $19.999 sin cuotas y $21.999 con cuotas',
+      widths: [720, 1440],
+      height: 1056,
+    },
+    repoUrl: `https://github.com/${githubUser}/calculadora-mercadolibre`,
     demoUrl: 'https://calculadora-mercadolibre-virid.vercel.app/',
   },
   {
+    id: 'creador-de-cv',
+    title: 'Creador de CV',
+    description: 'Genera un currículum en DOCX y PDF a partir de un archivo JSON.',
+    problem: 'Cada cambio en un CV obliga a volver a acomodar fechas, márgenes y enlaces a mano.',
+    solution:
+      'Los datos viven en un JSON y el script arma siempre el mismo diseño, con texto seleccionable. Corre en la computadora, sin enviar datos personales a ningún servicio.',
+    technologies: ['Python', 'python-docx'],
+    image: {
+      src: '/projects/creador-de-cv',
+      alt: 'Currículum de ejemplo generado por el script, con datos ficticios',
+      widths: [540, 1075],
+      height: 1130,
+    },
+    repoUrl: `https://github.com/${githubUser}/creador-de-cv`,
+  },
+]
+
+export const practiceProjects: Project[] = [
+  {
     id: 'la-aceituna-negra',
     title: 'La Aceituna Negra',
-    description:
-      'Sitio de práctica para una pizzería de Gerli. Presenta la carta, el local y el pedido por WhatsApp. No es un empleo.',
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    type: 'practice',
-    status: 'Práctica para terceros',
-    image: '/projects/la-aceituna-negra.jpg',
-    imageAlt: 'Captura del sitio de La Aceituna Negra',
-    repoUrl: 'https://github.com/AxelMerlino/La-Aceituna-Negra',
+    description: 'Sitio para una pizzería de Gerli, con la carta, el local y pedidos por WhatsApp.',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS'],
+    image: {
+      src: '/projects/la-aceituna-negra',
+      alt: 'Portada del sitio de La Aceituna Negra, con una pizza de fondo',
+      widths: [512, 1024],
+      height: 516,
+    },
+    repoUrl: `https://github.com/${githubUser}/La-Aceituna-Negra`,
     demoUrl: 'https://la-aceituna-negra.vercel.app/',
   },
   {
     id: 'click-and-go',
-    title: 'Click and Go',
-    description:
-      'Sitio de práctica para un local de mochilas, joyeros y carteras en Temperley. Incluye productos, venta minorista y mayorista, envíos y contacto. No es un empleo.',
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    type: 'practice',
-    status: 'Práctica para terceros',
-    image: '/projects/click-and-go.jpg',
-    imageAlt: 'Captura del sitio de Click and Go',
-    repoUrl: 'https://github.com/AxelMerlino/click-go-web-launch',
+    title: 'Click & Go',
+    description: 'Sitio para un local de mochilas y carteras de Temperley, con venta minorista y mayorista.',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS'],
+    image: {
+      src: '/projects/click-and-go',
+      alt: 'Portada del sitio de Click & Go, con una mujer que lleva una mochila',
+      widths: [512, 1024],
+      height: 515,
+    },
+    repoUrl: `https://github.com/${githubUser}/click-go-web-launch`,
     demoUrl: 'https://click-go-web-launch.vercel.app/',
   },
 ]
 
-export const education: EducationItem[] = [
+export const degree = {
+  title: 'Ingeniería en Sistemas Informáticos',
+  institution: 'Universidad Abierta Interamericana (UAI)',
+  period: '2021 – hoy',
+  status: 'Cursando 5.º año',
+}
+
+export const otherEducation: EducationItem[] = [
   {
-    id: 'ingenieria',
-    title: 'Ingeniería en Sistemas Informáticos',
-    institution: 'Universidad Abierta Interamericana',
-    period: '2021 — Actualidad',
-    status: 'Cursando 5.º año',
-  },
-  {
-    id: 'tecnico',
     title: 'Técnico en Diseño y Producción Gráfica',
     institution: 'Escuela Técnica N.º 15 “Maipú”',
-    period: 'Febrero de 2015 — Diciembre de 2020',
+    period: '2015 – 2020',
   },
-  {
-    id: 'ingles',
-    title: 'Inglés, nivel 02',
-    institution: 'Centro Universitario de Idiomas',
-  },
+  { title: 'Inglés intermedio', institution: 'Nivel 02, Centro Universitario de Idiomas' },
 ]
 
-export const certifications: Certification[] = [
+/** Cursos completados. No son certificaciones de examen. */
+export const redHatCourses: Course[] = [
   {
-    id: 'rh104',
-    name: 'Getting Started with Linux Fundamentals',
-    issuer: 'Red Hat',
     code: 'RH104',
+    name: 'Getting Started with Linux Fundamentals',
     date: 'Septiembre de 2026',
-    kind: 'Certificado de asistencia',
     credentialUrl: 'https://www.credly.com/badges/afe080de-aaa9-425c-9388-5c0d040f9e5d/public_url',
-    showPdfDownload: false,
   },
   {
-    id: 'rh124',
-    name: 'Red Hat System Administration I',
-    issuer: 'Red Hat',
     code: 'RH124',
+    name: 'Red Hat System Administration I',
     date: 'Septiembre de 2026',
-    kind: 'Certificado de asistencia',
     credentialUrl: 'https://www.credly.com/badges/0368355d-286c-484c-ae19-981f0cb0705b/public_url',
-    showPdfDownload: false,
   },
   {
-    id: 'do180',
-    name: 'Red Hat OpenShift Administration I',
-    issuer: 'Red Hat',
     code: 'DO180',
+    name: 'Red Hat OpenShift Administration I',
     date: 'Septiembre de 2026',
-    kind: 'Certificado de asistencia',
     credentialUrl: 'https://www.credly.com/badges/b112a745-e58e-498e-90da-faa3a4023cc0/public_url',
-    showPdfDownload: false,
   },
+  // Para enlazar la credencial de DO280, agregá `credentialUrl` y `date`.
+  { code: 'DO280', name: 'Red Hat OpenShift Administration II' },
 ]
-
-export const languages: Language[] = [
-  { name: 'Español', level: 'Nativo' },
-  { name: 'Inglés', level: 'Intermedio' },
-]
-
-export const projectTypeLabels: Record<Project['type'], string> = {
-  professional: 'Profesional',
-  personal: 'Personal',
-  practice: 'Práctica',
-  academic: 'Académico',
-}
-
-export const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.fullName,
-  jobTitle: profile.title,
-  email: `mailto:${profile.email}`,
-  telephone: profile.phoneHref.replace('tel:', ''),
-  url: pendingConfig.siteUrl,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Avellaneda',
-    addressRegion: 'Buenos Aires',
-    addressCountry: 'AR',
-  },
-  sameAs: [linkedinUrl, githubUrl, pendingConfig.siteUrl],
-  knowsAbout: [
-    'C#',
-    '.NET',
-    'ASP.NET',
-    'NestJS',
-    'PostgreSQL',
-    'Prisma',
-    'React Native',
-    'Desarrollo backend',
-  ],
-}

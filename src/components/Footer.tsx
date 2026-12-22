@@ -1,19 +1,42 @@
-import { profile, socialLinks } from '../data/portfolio'
-import { SocialLinks } from './SocialLinks'
+import { links, navigation, profile, site } from '../data/portfolio'
+import { ExternalLink } from './ExternalLink'
 
 export function Footer() {
-  const year = new Date().getFullYear()
-
   return (
-    <footer className="border-t border-[var(--line)] py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
-        <div className="text-center sm:text-left">
-          <p className="font-semibold">{profile.fullName}</p>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            © {year} · Portfolio profesional
-          </p>
+    <footer className="border-t border-line">
+      <div className="shell flex flex-col gap-8 py-10 text-sm text-muted md:flex-row md:items-start md:justify-between">
+        <div>
+          <p className="font-semibold text-ink">{profile.fullName}</p>
+          <p className="mt-1">{profile.location}</p>
         </div>
-        <SocialLinks links={socialLinks} compact />
+        <nav aria-label="Pie de página">
+          <ul className="grid grid-cols-2 gap-x-8 sm:flex sm:flex-wrap sm:gap-x-6">
+            {navigation.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="footer-link">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul className="flex flex-wrap gap-x-6">
+          <li>
+            <ExternalLink href={links.github} className="footer-link">
+              GitHub
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href={links.linkedin} className="footer-link">
+              LinkedIn
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href={site.repoUrl} className="footer-link">
+              Código de este sitio
+            </ExternalLink>
+          </li>
+        </ul>
       </div>
     </footer>
   )

@@ -1,87 +1,62 @@
-export type ProjectType = 'personal' | 'practice' | 'academic' | 'professional'
-export type SocialIcon = 'github' | 'linkedin' | 'email'
-export type Theme = 'dark' | 'light'
-
 export interface NavItem {
   id: string
   label: string
-  href: string
 }
 
-export interface SocialLink {
+export interface Responsibility {
   id: string
-  label: string
-  href: string
-  icon: SocialIcon
+  title: string
+  description: string
+  technologies: string[]
 }
 
-export interface Experience {
+export interface Job {
   id: string
   company: string
   role: string
   period: string
-  current?: boolean
-  summary?: string
-  highlights: string[]
+  summary: string
+  responsibilities?: Responsibility[]
 }
 
-export interface TechnologyItem {
-  name: string
-}
-
-export interface TechnologyGroupData {
+export interface StackLayer {
   id: string
   title: string
   description: string
-  items: TechnologyItem[]
+  /** Tecnologías que se muestran en grande dentro de la capa. */
+  lead?: string
+  items: string[]
+}
+
+export interface ProjectImage {
+  /** Ruta sin ancho ni extensión: `${src}-${width}.webp`. */
+  src: string
+  alt: string
+  widths: [number, number]
+  height: number
 }
 
 export interface Project {
   id: string
   title: string
   description: string
+  problem?: string
+  solution?: string
   technologies: string[]
-  type: ProjectType
-  status?: string
-  image?: string
-  imageAlt?: string
-  repoUrl?: string
+  image: ProjectImage
+  repoUrl: string
   demoUrl?: string
 }
 
+export interface Course {
+  code: string
+  name: string
+  date?: string
+  credentialUrl?: string
+}
+
 export interface EducationItem {
-  id: string
   title: string
   institution: string
   period?: string
-  status?: string
-  description?: string
-  areas?: string[]
-}
-
-export interface Certification {
-  id: string
-  name: string
-  issuer: string
-  code: string
-  date: string
-  kind: string
-  version?: string
-  hours?: number
-  credentialUrl?: string
-  pdfPath?: string
-  showPdfDownload: boolean
-}
-
-export interface Language {
-  name: string
-  level: string
-}
-
-export interface PendingConfig {
-  githubUsername: string
-  siteUrl: string
-  cvPath: string
-  showCvDownload: boolean
-  availability: string
 }

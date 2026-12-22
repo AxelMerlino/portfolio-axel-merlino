@@ -1,36 +1,30 @@
 import { useEffect, useState } from 'react'
 
+/** Id de la sección que cruza la franja de lectura de la pantalla, o '' si no hay ninguna. */
 export function useActiveSection(ids: string[]) {
-  const [activeId, setActiveId] = useState(ids[0] ?? '')
+  const [activeId, setActiveId] = useState('')
 
   useEffect(() => {
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el))
-
-    if (elements.length === 0) {
-      return
-    }
-
+    const visible = new Set<string>()
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-
-        const top = visible[0]?.target.id
-        if (top) {
-          setActiveId(top)
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visible.add(entry.target.id)
+          } else {
+            visible.delete(entry.target.id)
+          }
         }
+        setActiveId(ids.findLast((id) => visible.has(id)) ?? '')
       },
-      {
-        rootMargin: '-35% 0px -50% 0px',
-        threshold: [0.1, 0.25, 0.5],
-      },
+      { rootMargin: '-35% 0px -60% 0px' },
     )
 
-    for (const el of elements) {
-      observer.observe(el)
+    for (const id of ids) {
+      const element = document.getElementById(id)
+      if (element) {
+        observer.observe(element)
+      }
     }
 
     return () => observer.disconnect()

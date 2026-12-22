@@ -1,19 +1,23 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { HelmetProvider } from 'react-helmet-async'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
 
-const rootElement = document.getElementById('root')
+const root = document.getElementById('root')
 
-if (!rootElement) {
+if (!root) {
   throw new Error('No se encontró el elemento raíz de la aplicación.')
 }
 
-createRoot(rootElement).render(
+const app = (
   <StrictMode>
-    <HelmetProvider>
-      <App />
-    </HelmetProvider>
-  </StrictMode>,
+    <App />
+  </StrictMode>
 )
+
+// En producción el HTML ya viene generado (ver scripts/prerender.mjs).
+if (root.firstElementChild) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}
